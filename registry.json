@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "sources": [],
+  "policy": {"tipsaudit_excluded": true, "verified_observations_only": true, "track_ownership": true, "require_url_and_timestamps": true}
+}
