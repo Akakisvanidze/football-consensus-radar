@@ -1,5 +1,4 @@
-F
-FOOTBALL<!doctype html>
+<!doctype html>
 <html lang="ka">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -91,75 +90,3 @@ $("clearTracker").onclick=()=>{if(confirm("ნამდვილად გსუ
 async function load(){let b=$("refresh");b.disabled=true;b.textContent="იტვირთება…";$("state").textContent="იტვირთება";$("dot").className="dot";try{let l=$("league").value,s=$("season").value,u=`https://raw.githubusercontent.com/openfootball/football.json/master/${s}/${l}.json`,r=await fetch(u,{cache:"no-store"});if(!r.ok)throw Error("მონაცემთა ფაილი მიუწვდომელია (HTTP "+r.status+")");let d=await r.json(),ms=(d.matches||[]).map(m=>{let ft=Array.isArray(m.score)?m.score:m.score?.ft;return{date:m.date,home:m.team1,away:m.team2,hg:ft?.[0],ag:ft?.[1],done:Array.isArray(ft)&&Number.isFinite(ft[0])&&Number.isFinite(ft[1])}}).filter(m=>m.date&&m.home&&m.away);let today=dateKey(new Date());allFixtures=ms.filter(m=>!m.done&&m.date>=today).sort((a,b)=>a.date.localeCompare(b.date));historyCount=ms.filter(m=>m.done).length;predictions=allFixtures.map(f=>{let z=calc(ms,f);return z?{...f,model:z,league:names[l]}:null}).filter(Boolean);$("state").textContent="მონაცემები მიღებულია";$("dot").className="dot ok";$("updated").textContent="განახლდა: "+new Date().toLocaleString("ka-GE");render()}catch(e){$("state").textContent="შეცდომა";$("dot").className="dot";$("matches").innerHTML=`<div class="empty"><b>მონაცემების მიღება ვერ მოხერხდა</b><p>${esc(e.message)}. შეამოწმე ინტერნეტი ან სცადე მოგვიანებით.</p></div>`;["fixtures","history","preds","selected","strong"].forEach(x=>$(x).textContent="—")}finally{b.disabled=false;b.textContent="განახლება ↻"}}
 $("refresh").onclick=load;$("league").onchange=load;$("season").onchange=load;$("market").onchange=render;$("period").onchange=render;$("threshold").oninput=()=>{$("tl").textContent=$("threshold").value+"%";render()};renderTracker();load();
 </script></body></html>
-CONSENSUS RADAR
-იტვირთება
-MATCH INTELLIGENCE · INDEPENDENT MODEL
-პროგნოზების კონსენსუს რადარი.
-FCR V4 — დამოუკიდებელი Poisson-მოდელი, Expert shortlist, Smart Signals და Prediction Tracker. მოდელის ალბათობა არ არის დადასტურებული სიზუსტე ან გარე tipster-ების კონსენსუსი.
-ლიგა
-ინგლისი · Premier Leagueგერმანია · Bundesligaესპანეთი · La Ligaიტალია · Serie Aსაფრანგეთი · Ligue 1
-სეზონი
-2026/272025/26
-პერიოდი
-დღესხვალმომდევნო 3 დღემომდევნო 7 დღე
-ბაზარი
-ყველა ბაზარი1X2BTTSOver / Under 2.5Double ChanceCorrect ScoreTeam Goals
-მინ. ალბათობა: 55%
-
-განახლება ↻
-მატჩები არჩეულ პერიოდში
-—
-კალენდარი
-ისტორიული მატჩები
-—
-დასრულებული შედეგები
-გამოთვლილი პროგნოზები
-—
-არჩეულ პერიოდში
-არჩეული ფილტრის სიგნალები
-—
-ბაზარი + ზღვარი
-70%+ სიგნალები
-—
-არჩეული ბაზარი
-FCR EXPERT
-Expert shortlist
-Double Chance / Team Goals
-მონაცემები იტვირთება…
-Expert ნიშნავს მხოლოდ FCR მოდელის მიერ შერჩეულ ვარიანტს და არა ადამიანს ან დამოუკიდებელ tipster-ს.
-SMART SIGNALS
-მაღალი ალბათობის სიგნალები
-70%+ · მინ. 6 მატჩი თითო გუნდზე
-მონაცემები იტვირთება…
-70%+ არის მოდელის გამოთვლილი ალბათობა და არ ნიშნავს 70%-იან დადასტურებულ სიზუსტეს.
-UPCOMING FIXTURES
-მატჩების რადარი
-—
-ვუკავშირდებით ღია საფეხბურთო ბაზას…
-მოდელი არ იყენებს KickOff-ის პროგნოზებს. 3/3 და 5/5 კონსენსუსი არ გამოჩნდება, სანამ დამოუკიდებელი წყაროები რეალურად არ იქნება მიერთებული. Corners და Cards არ გამოითვლება დეტალური სტატისტიკის გარეშე.
-PREDICTION TRACKER
-პროგნოზების ისტორია
-0 შენახული
-შეინახე პროგნოზი და მატჩის დასრულების შემდეგ ხელით მონიშნე შედეგი. ჩანაწერები ინახება ამ მოწყობილობის ბრაუზერში.
-
-ტრეკერის გასუფთავება
-მოგება/წაგება ხელით მონიშნული შედეგებია და ავტომატურად არ მოწმდება.
-DATA PROVENANCE
-მონაცემთა წყაროები და შეზღუდვები
-OpenFootball · football.json
-მატჩების კალენდარი და საბოლოო ანგარიშები. საჯარო დომენი (CC0); დაფარვა და განახლების სიხშირე ლიგების მიხედვით განსხვავდება.
-წყაროს ნახვა ↗
-FCR Statistical Engine
-Poisson: გატანილი/გაშვებული გოლები, საშინაო/გასვლითი მაჩვენებლები და ლიგის საშუალო.
-TipsAudit
-სრულად გამორიცხულია პროექტიდან.
-MARKET COVERAGE
-ბაზრების დაფარვა
-გამოთვლადი ბაზრები
-1X2 · BTTS · Over/Under 2.5 · Double Chance · Correct Score · Team Goals
-ჯერ მიუწვდომელია
-Corners და Cards საჭიროებს მატჩის დეტალურ სტატისტიკას.
-შემდეგი ეტაპი
-დამოუკიდებელი პროგნოზირების წყაროები, წყაროების მფლობელობის დუბლირების მოცილება და რეალური კონსენსუსი.
-FCR V4 · EXPERT · SMART SIGNALS · TRACKER
-სტატისტიკური შეფასება · შედეგის გარანტია არ არის
